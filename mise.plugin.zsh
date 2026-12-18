@@ -37,15 +37,26 @@ typeset -g MISE_ENV
 #
 mise_plugin_init() {
     builtin emulate -L zsh
-    builtin setopt extended_glob warn_create_global typeset_silent no_short_loops rc_quotes no_auto_pushd
 
-    MISE_ENV=${MISE_ENV:-}
+    @zplugins_envvar_save mise MISE_CONFIG_DIR
+    typeset -g MISE_CONFIG_DIR="${HOME}/.mise"
+
+    @zplugins_envvar_save mise MISE_ENV
+    typeset -g MISE_ENV=${MISE_ENV:-}
 
     if homebrew_formula_exists mise; then
         @completion_generate_local_file_from mise completion zsh
         return ${EC_SUCCESS}
     else
-        log_error "zsh-mise: the Homebrew formula 'mise' does not seem to be installed."
+        log_error "mise: the Homebrew formula 'mise' does not seem to be installed."
         return ${EC_NOT_INSTALLED_ERROR}
     fi
+}
+
+# @internal
+mise_plugin_unload() {
+    emulate -L zsh
+
+    @zplugins_envvar_restore mise MISE_CONFIG_DIR
+    @zplugins_envvar_restore mise MISE_ENV
 }
