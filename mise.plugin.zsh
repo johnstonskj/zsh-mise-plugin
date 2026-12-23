@@ -13,7 +13,7 @@
 # Long description TBD.
 #
 
-@zplugins_declare_plugin_dependencies mise brew completion shlog
+zplugins_declare_plugin_dependencies mise brew completion shlog
 
 typeset -gi EC_SUCCESS
 typeset -gi EC_NOT_INSTALLED_ERROR
