@@ -7,7 +7,7 @@
 # @license MIT OR Apache-2.0
 #
 
-zplugins_declare_plugin_dependencies mise brew completion shlog
+zplugins_declare_plugin_dependencies mise brew completion
 
 typeset -gi EC_SUCCESS
 typeset -gi EC_NOT_INSTALLED_ERROR
